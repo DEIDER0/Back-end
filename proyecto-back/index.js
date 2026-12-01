@@ -9,6 +9,8 @@ app.use(cors());          // autoriza al front
 app.use(express.json());  // permite leer JSON en req.body
 
 const tareasRoutes = require('./routes/tareas.routes');
+const authRoutes = require('./routes/auth.routes');
+app.use('/auth', authRoutes);
 app.use('/tareas', tareasRoutes);
 
 async function probar(req, res) {

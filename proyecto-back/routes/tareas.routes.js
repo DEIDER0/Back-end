@@ -1,5 +1,6 @@
 const express = require('express');
 const db = require('../db');
+const verificarToken = require('../middlewares/auth.middleware');
 
 const router = express.Router();
 
@@ -92,9 +93,9 @@ async function eliminar(req, res) {
 
 router.get('/', listar);
 router.get('/:id', obtener);
-router.post('/', crear);
-router.put('/:id', reemplazar);
-router.patch('/:id', modificar);
-router.delete('/:id', eliminar);
+router.post('/', verificarToken, crear);
+router.put('/:id', verificarToken, reemplazar);
+router.patch('/:id', verificarToken, modificar);
+router.delete('/:id', verificarToken, eliminar);
 
 module.exports = router;
