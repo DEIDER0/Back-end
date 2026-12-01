@@ -3,6 +3,7 @@ const express = require('express');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const db = require('../db');
+const { validarRegistro, validarLogin } = require('../middlewares/validar.middleware');
 
 const router = express.Router();
 
@@ -12,7 +13,7 @@ async function registrar(req, res) {
 
   const [existe] = await db.query('SELECT id FROM usuarios WHERE email = ?', [datos.email]);
   if (existe.length > 0) {
-    return res.status(400).json({ mensaje: 'Ese email ya está registrado' });
+    return res.status(400).json({ errores: { email: 'Ese email ya está registrado' } });
   }
 
   // cifra la contraseña (10 = nivel de seguridad)
@@ -57,7 +58,7 @@ async function iniciarSesion(req, res) {
   res.status(200).json({ token: token });
 }
 
-router.post('/registro', registrar);
-router.post('/login', iniciarSesion);
+router.post('/registro', validarRegistro, registrar);
+router.post('/login', validarLogin, iniciarSesion);
 
 module.exports = router;

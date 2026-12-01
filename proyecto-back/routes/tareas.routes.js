@@ -1,6 +1,8 @@
 const express = require('express');
 const db = require('../db');
 const verificarToken = require('../middlewares/auth.middleware');
+const esAdmin = require('../middlewares/rol.middleware');
+const { validarTarea, validarTareaParcial } = require('../middlewares/validar.middleware');
 
 const router = express.Router();
 
@@ -93,9 +95,9 @@ async function eliminar(req, res) {
 
 router.get('/', listar);
 router.get('/:id', obtener);
-router.post('/', verificarToken, crear);
-router.put('/:id', verificarToken, reemplazar);
-router.patch('/:id', verificarToken, modificar);
-router.delete('/:id', verificarToken, eliminar);
+router.post('/', verificarToken, validarTarea, crear);
+router.put('/:id', verificarToken, validarTarea, reemplazar);
+router.patch('/:id', verificarToken, validarTareaParcial, modificar);
+router.delete('/:id', verificarToken, esAdmin, eliminar);
 
 module.exports = router;
